@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "com.gltransitions.example"
     compileSdk = 37
+    compileSdkExtension = 1
 
     defaultConfig {
         applicationId = "com.gltransitions.example.android"
