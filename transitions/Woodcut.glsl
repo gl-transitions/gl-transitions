@@ -44,10 +44,12 @@ vec4 transition(vec2 uv) {
   float lU = luma(mix(getFromColor(clamp(uv + vec2(0.0, eps), 0.0, 1.0)).rgb,
                       getToColor(clamp(uv + vec2(0.0, eps), 0.0, 1.0)).rgb, morph));
 
-  // Align gouge strokes with local luminance contours
+  // Smoothly fall back to a diagonal cut on flat areas so minor backend gradient noise cannot flip stroke direction
   vec2 grad = vec2(lR - lC, lU - lC);
   vec2 rawTan = vec2(-grad.y, grad.x);
-  vec2 tangent = length(rawTan) > 0.002 ? normalize(rawTan) : vec2(0.866, 0.5);
+  float gLen = length(rawTan);
+  vec2 gradTan = rawTan / max(gLen, 0.0001);
+  vec2 tangent = normalize(mix(vec2(0.866, 0.5), gradTan, smoothstep(0.02, 0.08, gLen)));
   vec2 normal = vec2(-tangent.y, tangent.x);
 
   vec2 p = uv * vec2(ratio, 1.0);
