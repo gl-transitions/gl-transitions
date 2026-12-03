@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { linearTiming, TransitionSeries } from "@remotion/transitions";
 import { glTransition } from "@gl-transitions/remotion";
@@ -20,10 +21,20 @@ const Scene = ({ image }: { image: string }) => (
 );
 
 export const Check = () => {
+  // Pre-build presentations once on mount so extra textures (e.g. extra.png) start loading via
+  // delayRender before any frame is drawn, and stay referentially stable across frames.
+  const items = useMemo(
+    () =>
+      transitions.map(({ name, textures: needed }) => {
+        const textures = Object.fromEntries(needed.map((t) => [t, staticFile("extra.png")]));
+        return { name, presentation: glTransition({ name, textures }) };
+      }),
+    [],
+  );
+
   const frame = useCurrentFrame();
-  const index = Math.min(Math.max(Math.floor(frame / TRANSITION), 0), transitions.length - 1);
-  const { name, textures: needed } = transitions[index];
-  const textures = Object.fromEntries(needed.map((t) => [t, staticFile("extra.png")]));
+  const index = Math.min(Math.max(Math.floor(frame / TRANSITION), 0), items.length - 1);
+  const { name, presentation } = items[index];
 
   return (
     <Sequence key={name} from={index * TRANSITION} durationInFrames={TRANSITION}>
@@ -32,7 +43,7 @@ export const Check = () => {
           <Scene image="from.png" />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
-          presentation={glTransition({ name, textures })}
+          presentation={presentation}
           timing={linearTiming({ durationInFrames: TRANSITION })}
         />
         <TransitionSeries.Sequence durationInFrames={TRANSITION}>
