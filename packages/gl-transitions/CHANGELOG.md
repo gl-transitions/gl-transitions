@@ -1,5 +1,49 @@
 # gl-transitions
 
+## 3.6.0
+
+### Minor Changes
+
+- [#759](https://github.com/gl-transitions/gl-transitions/pull/759) [`cb4f215`](https://github.com/gl-transitions/gl-transitions/commit/cb4f2151b23c14ce323746271cfc54be36cbfaee) Thanks [@gre](https://github.com/gre)! - New transition: `CheckerWave` by gre.
+
+- [#750](https://github.com/gl-transitions/gl-transitions/pull/750) [`88d393d`](https://github.com/gl-transitions/gl-transitions/commit/88d393d94788c5c5e06e5fe9bcf5be237e233ad2) Thanks [@gre](https://github.com/gre)! - New transition: `Clapperboard` by gre.
+
+- [#757](https://github.com/gl-transitions/gl-transitions/pull/757) [`16c73da`](https://github.com/gl-transitions/gl-transitions/commit/16c73da69a2749318b4e5ae946e615b53de51bc4) Thanks [@gre](https://github.com/gre)! - New transition: `CubistSplit` by gre.
+
+- [#747](https://github.com/gl-transitions/gl-transitions/pull/747) [`04a7a9d`](https://github.com/gl-transitions/gl-transitions/commit/04a7a9d3561a4a6be155249b198743073d33c492) Thanks [@gre](https://github.com/gre)! - New transition: `DotMatrix` by gre.
+
+- [#745](https://github.com/gl-transitions/gl-transitions/pull/745) [`679835e`](https://github.com/gl-transitions/gl-transitions/commit/679835ee2ebcbd07301f14c76be847601e9d3475) Thanks [@gre](https://github.com/gre)! - New transition: `HilbertWipe` by gre.
+
+- [#758](https://github.com/gl-transitions/gl-transitions/pull/758) [`31c5aa0`](https://github.com/gl-transitions/gl-transitions/commit/31c5aa0ac4891ebb2b6482971cc29d617288c976) Thanks [@gre](https://github.com/gre)! - New transition: `KineticStripes` by gre.
+
+- [#743](https://github.com/gl-transitions/gl-transitions/pull/743) [`40dfe31`](https://github.com/gl-transitions/gl-transitions/commit/40dfe310a410e162956f3fe0815849c0fe12076a) Thanks [@gre](https://github.com/gre)! - New transition: `LavaLamp` by gre.
+
+- [#755](https://github.com/gl-transitions/gl-transitions/pull/755) [`3dbd6ab`](https://github.com/gl-transitions/gl-transitions/commit/3dbd6ab4283a965805705329c30420eee58705c2) Thanks [@gre](https://github.com/gre)! - New transition: `OffsetPrint` by gre.
+
+- [#749](https://github.com/gl-transitions/gl-transitions/pull/749) [`33891e3`](https://github.com/gl-transitions/gl-transitions/commit/33891e3eaec66690b196fdc5b2e56149ad8c77b3) Thanks [@gre](https://github.com/gre)! - New transition: `Oscilloscope` by gre.
+
+- [#762](https://github.com/gl-transitions/gl-transitions/pull/762) [`0870e3a`](https://github.com/gl-transitions/gl-transitions/commit/0870e3aa560cb2399d0ab61f8792fcf76ae3ca2e) Thanks [@gre](https://github.com/gre)! - New transition: `ParallaxSlices` by gre.
+
+- [#744](https://github.com/gl-transitions/gl-transitions/pull/744) [`a3fb861`](https://github.com/gl-transitions/gl-transitions/commit/a3fb86181f5fa7c5b3627f398840271c13f1478b) Thanks [@gre](https://github.com/gre)! - New transition: `PenroseWipe` by gre.
+
+- [#754](https://github.com/gl-transitions/gl-transitions/pull/754) [`8110f2e`](https://github.com/gl-transitions/gl-transitions/commit/8110f2ea76bc2ab00c60d37900b996146d2dcc72) Thanks [@gre](https://github.com/gre)! - New transition: `Pointillism` by gre.
+
+- [#748](https://github.com/gl-transitions/gl-transitions/pull/748) [`b803753`](https://github.com/gl-transitions/gl-transitions/commit/b80375321e18d4d7c0cc9d0e35961474e32348e0) Thanks [@gre](https://github.com/gre)! - New transition: `RadarSweep` by gre.
+
+- [#742](https://github.com/gl-transitions/gl-transitions/pull/742) [`ed2f9a0`](https://github.com/gl-transitions/gl-transitions/commit/ed2f9a0e9b4f9e44cf4018a784c4ed27defeb6dd) Thanks [@gre](https://github.com/gre)! - New transition: `ScratchOff` by gre.
+
+- [#760](https://github.com/gl-transitions/gl-transitions/pull/760) [`5a89c5b`](https://github.com/gl-transitions/gl-transitions/commit/5a89c5b64badcfa471a6eb0693447865e428ae68) Thanks [@gre](https://github.com/gre)! - New transition: `SlitScan` by gre.
+
+- [#751](https://github.com/gl-transitions/gl-transitions/pull/751) [`dabfc63`](https://github.com/gl-transitions/gl-transitions/commit/dabfc6380d00fbc6ec507d9a2aacc182d9f934e7) Thanks [@gre](https://github.com/gre)! - New transition: `SplitDiopter` by gre.
+
+- [#756](https://github.com/gl-transitions/gl-transitions/pull/756) [`423fc59`](https://github.com/gl-transitions/gl-transitions/commit/423fc5992a23a3a3e5a115db50a6e73abf75ca44) Thanks [@gre](https://github.com/gre)! - New transition: `StippleDissolve` by gre.
+
+- [#752](https://github.com/gl-transitions/gl-transitions/pull/752) [`e2f75e7`](https://github.com/gl-transitions/gl-transitions/commit/e2f75e7901cb15345d8686e9cf6bc4051e30b808) Thanks [@gre](https://github.com/gre)! - New transition: `Viewfinder` by gre.
+
+- [#746](https://github.com/gl-transitions/gl-transitions/pull/746) [`66e5df7`](https://github.com/gl-transitions/gl-transitions/commit/66e5df7a8d558ffb910130c661160fa5713bedb9) Thanks [@gre](https://github.com/gre)! - New transition: `WaveTessellate` by gre.
+
+- [#753](https://github.com/gl-transitions/gl-transitions/pull/753) [`7daff3d`](https://github.com/gl-transitions/gl-transitions/commit/7daff3df87f00db3c758d30bc71cb94b9e976f71) Thanks [@gre](https://github.com/gre)! - New transition: `Woodcut` by gre.
+
 ## 3.5.0
 
 ### Minor Changes
