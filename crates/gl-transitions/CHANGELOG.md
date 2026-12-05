@@ -1,5 +1,12 @@
 # gl-transitions-crate
 
+## 2.1.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - gl-transitions@3.7.0
+
 ## 2.1.2
 
 ### Patch Changes

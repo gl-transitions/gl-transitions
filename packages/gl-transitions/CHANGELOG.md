@@ -1,5 +1,39 @@
 # gl-transitions
 
+## 3.7.0
+
+### Minor Changes
+
+- [#774](https://github.com/gl-transitions/gl-transitions/pull/774) [`483489a`](https://github.com/gl-transitions/gl-transitions/commit/483489ae9831d3584c0921592171e3a4770a97aa) Thanks [@gre](https://github.com/gre)! - New transition: `Arcing` by gre.
+
+- [#777](https://github.com/gl-transitions/gl-transitions/pull/777) [`29e1e52`](https://github.com/gl-transitions/gl-transitions/commit/29e1e52e0f584c9183422d2619d57a5668d9b6fa) Thanks [@gre](https://github.com/gre)! - New transition: `Downburst` by gre.
+
+- [#766](https://github.com/gl-transitions/gl-transitions/pull/766) [`8f2da4a`](https://github.com/gl-transitions/gl-transitions/commit/8f2da4af694f41b40923d17c1f160bdd40acf5e7) Thanks [@gre](https://github.com/gre)! - New transition: `Drench` by gre.
+
+- [#767](https://github.com/gl-transitions/gl-transitions/pull/767) [`b03b81a`](https://github.com/gl-transitions/gl-transitions/commit/b03b81ab716f2f30d79a88cdc4bb3bfe929dd85f) Thanks [@gre](https://github.com/gre)! - New transition: `FlameJets` by gre.
+
+- [#769](https://github.com/gl-transitions/gl-transitions/pull/769) [`b470ce8`](https://github.com/gl-transitions/gl-transitions/commit/b470ce8c33c4d3f0f4ddd0f4cce747be12d022de) Thanks [@gre](https://github.com/gre)! - New transition: `GreaseSpots` by gre.
+
+- [#775](https://github.com/gl-transitions/gl-transitions/pull/775) [`7feff23`](https://github.com/gl-transitions/gl-transitions/commit/7feff23577d9a19e50964a7556dd01d118986922) Thanks [@gre](https://github.com/gre)! - New transition: `HeatShrink` by gre.
+
+- [#780](https://github.com/gl-transitions/gl-transitions/pull/780) [`b40c5f2`](https://github.com/gl-transitions/gl-transitions/commit/b40c5f220854022f742709ef251403bcbc06d0c9) Thanks [@gre](https://github.com/gre)! - New transition: `Jackhammer` by gre.
+
+- [#771](https://github.com/gl-transitions/gl-transitions/pull/771) [`c96960c`](https://github.com/gl-transitions/gl-transitions/commit/c96960cf11b5f8ead5670ef425ad674a3b1fbe4e) Thanks [@gre](https://github.com/gre)! - New transition: `JacobsLadder` by gre.
+
+- [#770](https://github.com/gl-transitions/gl-transitions/pull/770) [`7f1e588`](https://github.com/gl-transitions/gl-transitions/commit/7f1e588f00d51beb04f8bba10e065a3aa6235c21) Thanks [@gre](https://github.com/gre)! - New transition: `Kolam` by gre.
+
+- [#772](https://github.com/gl-transitions/gl-transitions/pull/772) [`e265f9e`](https://github.com/gl-transitions/gl-transitions/commit/e265f9e39a1f5c2fc725241faa65825dcc6a7a10) Thanks [@gre](https://github.com/gre)! - New transition: `LaserClean` by gre.
+
+- [#779](https://github.com/gl-transitions/gl-transitions/pull/779) [`f55bb16`](https://github.com/gl-transitions/gl-transitions/commit/f55bb16933e271465d5ca6f96329505f9426b048) Thanks [@gre](https://github.com/gre)! - New transition: `PetalGust` by gre.
+
+- [#773](https://github.com/gl-transitions/gl-transitions/pull/773) [`9902cf2`](https://github.com/gl-transitions/gl-transitions/commit/9902cf2f98b48a9d959ea2edbfbc0e2574eb00e9) Thanks [@gre](https://github.com/gre)! - New transition: `PlasmaGlobe` by gre.
+
+- [#776](https://github.com/gl-transitions/gl-transitions/pull/776) [`9291899`](https://github.com/gl-transitions/gl-transitions/commit/92918990b94ec42f36b0d8bba9823f376363e2fd) Thanks [@gre](https://github.com/gre)! - New transition: `Sandblast` by gre.
+
+- [#778](https://github.com/gl-transitions/gl-transitions/pull/778) [`dba4be1`](https://github.com/gl-transitions/gl-transitions/commit/dba4be153218c6085264e31445302ea1743a4d97) Thanks [@gre](https://github.com/gre)! - New transition: `SnowballFight` by gre.
+
+- [#768](https://github.com/gl-transitions/gl-transitions/pull/768) [`34e88cb`](https://github.com/gl-transitions/gl-transitions/commit/34e88cb2f19d3b003a32942cbf251452d75abbbc) Thanks [@gre](https://github.com/gre)! - New transition: `SparkCurtain` by gre.
+
 ## 3.6.0
 
 ### Minor Changes
