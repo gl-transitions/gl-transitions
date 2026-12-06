@@ -29,7 +29,7 @@ jobs:
           # The merge commit and its base parent, for the diff below.
           fetch-depth: 2
 
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
 
       - name: Install system dependencies
         run: |
