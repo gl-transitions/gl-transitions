@@ -1,5 +1,13 @@
 # gl-transitions
 
+## 3.8.0
+
+### Minor Changes
+
+- commit: d6d9b026801def63c56bc525ae024e67333ce05b
+
+  Updated 12 transitions.
+
 ## 3.7.0
 
 ### Minor Changes
