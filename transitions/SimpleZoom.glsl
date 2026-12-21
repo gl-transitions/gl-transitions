@@ -5,8 +5,10 @@
 
 // @range(0.2, 1) Part of the transition spent zooming
 uniform float zoom_quickness; // = 0.8
+// @param Point the camera zooms into: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 vec2 zoom(vec2 uv, float amount) {
-  return 0.5 + ((uv - 0.5) * (1.0-amount));	
+  return center + ((uv - center) * (1.0-amount));	
 }
 
 vec4 transition (vec2 uv) {

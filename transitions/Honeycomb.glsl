@@ -5,6 +5,8 @@
 
 // @range(2, 30) Number of hexagons across the shorter side
 uniform float size; // = 6.0
+// @param Point the wave of hexagons spreads from: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 // Distance to the center of a pointy-top hexagon, 0.5 on the edges of a cell
 float hexDist(vec2 p) {
@@ -30,14 +32,14 @@ vec2 hexUv(vec2 uv, vec2 local, vec2 cellToUv, float s, float a) {
 vec4 transition(vec2 uv) {
   // nearest hexagon center, on two interleaved rectangular grids (centers 1 apart)
   vec2 toCells = vec2(ratio, 1.0) * size / min(ratio, 1.0);
-  vec2 p = (uv - 0.5) * toCells;
+  vec2 p = (uv - center) * toCells;
   const vec2 grid = vec2(1.0, 1.7320508);
   vec2 a = (floor(p / grid) + 0.5) * grid;
   vec2 b = (floor((p - 0.5 * grid) / grid) + 1.0) * grid;
-  vec2 center = dot(p - a, p - a) < dot(p - b, p - b) ? a : b;
-  vec2 local = p - center;
+  vec2 cell = dot(p - a, p - a) < dot(p - b, p - b) ? a : b;
+  vec2 local = p - cell;
 
-  float d = min(length(center / toCells * vec2(ratio, 1.0)) / (0.5 * length(vec2(ratio, 1.0))), 1.0);
+  float d = min(length(cell / toCells * vec2(ratio, 1.0)) / length(max(center, 1.0 - center) * vec2(ratio, 1.0)), 1.0);
   float t = clamp((progress - 0.6 * d) / 0.4, 0.0, 1.0);
 
   float s = 1.0 - smoothstep(0.1, 1.0, t);

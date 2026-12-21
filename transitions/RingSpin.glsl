@@ -15,6 +15,8 @@ uniform float stagger; // = 0.5
 uniform float blur; // = 0.6
 // @range(0, 1) Size of the overshoot when a ring locks
 uniform float settle; // = 0.5
+// @param Point the rings are centered on: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const float PI = 3.141592653589793;
 // part of a ring's time spent overshooting and coming back
@@ -63,10 +65,11 @@ float spin(float t, float total) {
 
 vec4 transition(vec2 uv) {
   vec2 aspect = vec2(ratio, 1.0);
-  vec2 c = (uv - 0.5) * aspect;
+  vec2 c = (uv - center) * aspect;
   float r = square ? max(abs(c.x), abs(c.y)) : length(c);
   float n = clamp(float(rings), 1.0, 12.0);
-  float w = (square ? 0.5 * max(ratio, 1.0) : length(0.5 * aspect)) / n;
+  vec2 far = max(center, 1.0 - center) * aspect;
+  float w = (square ? max(far.x, far.y) : length(far)) / n;
   float f = r / w;
   float i = min(floor(f), n - 1.0);
   float t = ringTime(i, n);
@@ -88,7 +91,7 @@ vec4 transition(vec2 uv) {
     float ws = 0.0;
     for (int k = 0; k < 8; k++) {
       float x = float(k) / 7.0 - 0.5;
-      vec2 q = mirrorUV(rotate(c, a + span * x) / aspect + 0.5);
+      vec2 q = mirrorUV(rotate(c, a + span * x) / aspect + center);
       vec4 s = mix(getFromColor(q), getToColor(q), m);
       col += (1.0 - abs(x)) * s;
       ws += 1.0 - abs(x);

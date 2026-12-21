@@ -4,10 +4,15 @@
 // Tags: shape, wipe
 // Preview: 0.5
 
+// @param Point the leaf grows from: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
+
 // inspired by http://www.wolframalpha.com/input/?i=cannabis+curve
 
 vec4 transition (vec2 uv) {
-  vec2 leaf_uv = (uv - vec2(0.5))/10./max(pow(progress,3.5), 1e-6);
+  // Shrunk so the frame around an off-center point fits in the square the leaf covers when centered
+  float far = 2.0 * max(max(center.x, 1.0 - center.x), max(center.y, 1.0 - center.y));
+  vec2 leaf_uv = (uv - center)/far/10./max(pow(progress,3.5), 1e-6);
 	leaf_uv.y += 0.35;
 	float r = 0.18;
 	float o = atan(leaf_uv.y, leaf_uv.x);

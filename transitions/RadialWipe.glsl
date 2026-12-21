@@ -5,11 +5,13 @@
 // ported by gre from https://gist.github.com/Xaychru/ce1d48f0ce00bb379750
 
 uniform float smoothness; // = 1.0
+// @param Point the wipe sweeps around: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const float PI = 3.141592653589;
 
 vec4 transition(vec2 p) {
-  vec2 rp = p*2.-1.;
+  vec2 rp = p - center;
   return mix(
     getToColor(p),
     getFromColor(p),

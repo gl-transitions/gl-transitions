@@ -11,6 +11,8 @@ uniform float turns; // = 3.0
 uniform float smoothness; // = 0.05
 // @param Wind clockwise; false winds counterclockwise
 uniform bool clockwise; // = true
+// @param Point the spiral winds out from: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 // Coverage of the arm turn at position s (in turns along the spiral), d away from its middle line
 float arm (float s, float d) {
@@ -25,8 +27,8 @@ float arm (float s, float d) {
 }
 
 vec4 transition (vec2 uv) {
-  // Square pixels, normalized so the frame's corners are at distance 1
-  vec2 q = (uv - 0.5) * vec2(ratio, 1.0) / (0.5 * length(vec2(ratio, 1.0)));
+  // Square pixels, normalized so the farthest corner is at distance 1
+  vec2 q = (uv - center) * vec2(ratio, 1.0) / length(max(center, 1.0 - center) * vec2(ratio, 1.0));
   // Fraction of a turn, starting at the top
   float a = dot(q, q) < 1e-12 ? 0.0 : atan(q.x, q.y) / (2.0 * PI);
   a = fract(clockwise ? a : -a);
