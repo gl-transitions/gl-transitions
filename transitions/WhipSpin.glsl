@@ -11,6 +11,8 @@ uniform float blur; // = 0.5
 uniform float chroma; // = 0.6
 // @range(0, 1) How much the camera zooms in at the fastest point
 uniform float zoom; // = 0.25
+// @param Point the camera rolls around: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const float PI = 3.141592653589793;
 const int SAMPLES = 24;
@@ -43,7 +45,7 @@ vec4 transition(vec2 uv) {
   float h = 1.0 - abs(2.0 * p - 1.0); // 0 at both ends, 1 at the cut
   float shutter = blur * 0.1 * h;
   float scale = 1.0 + zoom * h * h * h;
-  vec2 q = (uv - 0.5) * vec2(ratio, 1.0);
+  vec2 q = (uv - center) * vec2(ratio, 1.0);
   float jitter = hash(uv * vec2(ratio, 1.0) * 731.0);
   vec3 color = vec3(0.0);
   vec3 weight = vec3(0.0);
@@ -54,7 +56,7 @@ vec4 transition(vec2 uv) {
     float a = rollAngle(t);
     float c = cos(a), sn = sin(a);
     vec2 r = vec2(c * q.x + sn * q.y, -sn * q.x + c * q.y) / scale;
-    vec2 suv = mirror(r / vec2(ratio, 1.0) + 0.5);
+    vec2 suv = mirror(r / vec2(ratio, 1.0) + center);
     vec4 col = t < 0.5 ? getFromColor(suv) : getToColor(suv);
     // red trails behind and blue leads along the arc: the channels split with the speed
     vec3 w = max(vec3(1.0 - 4.0 * chroma * s, 1.0, 1.0 + 4.0 * chroma * s), 0.0);

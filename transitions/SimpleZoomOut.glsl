@@ -9,8 +9,10 @@
 uniform float zoom_quickness; // = 0.8
 // @param Fade instead of cutting to the incoming image
 uniform bool fade; // = true
+// @param Point the incoming image zooms out from: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 vec2 zoom(vec2 uv, float amount) {
-  return 0.5 + ((uv - 0.5) * (1.0-amount));	
+  return center + ((uv - center) * (1.0-amount));	
 }
 
 vec4 transition (vec2 uv) {

@@ -6,12 +6,13 @@
 uniform float smoothness; // = 0.3
 // @param Open the circle; false closes it instead
 uniform bool opening; // = true
-
-const vec2 center = vec2(0.5, 0.5);
-const float SQRT_2 = 1.414213562373;
+// @param Point the circle opens from, or closes to: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 vec4 transition (vec2 uv) {
   float x = opening ? progress : 1.-progress;
-  float m = smoothstep(-smoothness, 0.0, SQRT_2*distance(center, uv) - x*(1.+smoothness));
+  // Distance in radii of the circle that reaches the farthest corner
+  float d = distance(center, uv) / length(max(center, 1.0 - center));
+  float m = smoothstep(-smoothness, 0.0, d - x*(1.+smoothness));
   return mix(getFromColor(uv), getToColor(uv), opening ? 1.-m : m);
 }
