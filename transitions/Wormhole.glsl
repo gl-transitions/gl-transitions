@@ -7,6 +7,8 @@
 uniform float swirl; // = 0.5
 // @range(0, 1) Brightness of the ring of light around the mouth
 uniform float ring; // = 0.6
+// @param Point the mouth opens at: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const float PI = 3.14159265;
 const int STEPS = 16;
@@ -15,7 +17,7 @@ vec2 mirrored(vec2 v) {
   return 1.0 - abs(1.0 - mod(v, 2.0));
 }
 
-// levels off past the frame's corners (1.39 rad with the field below) so the repeats near the rim stay calm
+// levels off past the frame's farthest corner (1.39 rad with the field below) so the repeats near the rim stay calm
 float skyRadius(float th) {
   float k = 1.2 * max(th - 1.4, 0.0);
   return th < 1.4 ? tan(0.5 * th) : tan(0.7) + 0.7 * k / (1.0 + k);
@@ -65,10 +67,10 @@ vec4 trace(float rs, vec2 dir, float A, float field) {
   vec2 q = e * sign(th) * skyRadius(abs(th)) * 2.0 * field;
   if (other) {
     // the far world is squeezed into the mouth instead of repeating in it
-    vec2 k = 1.8 / asp * (1.0 - smoothstep(0.7, 2.7, A));
+    vec2 k = 0.9 / (max(center, 1.0 - center) * asp) * (1.0 - smoothstep(0.7, 2.7, A));
     q /= sqrt(1.0 + q * q * k * k);
   }
-  vec2 st = mirrored(0.5 + q / asp);
+  vec2 st = mirrored(center + q / asp);
   vec4 c = other ? getToColor(st) : getFromColor(st);
 
   float off = (L - b) / (0.03 + 0.1 * b);
@@ -83,8 +85,8 @@ vec4 transition(vec2 uv) {
   // still moving at the end: the last of the bending fades like the square of what is left
   float A = PI * p * p * (2.0 - p);
   vec2 asp = vec2(ratio, 1.0);
-  float field = 0.3 * length(asp);
-  vec2 d = (uv - 0.5) * asp;
+  float field = 0.6 * length(max(center, 1.0 - center) * asp);
+  vec2 d = (uv - center) * asp;
   // kept off the axis, where the deflection of a closed mouth is 0 / 0
   float rs = max(length(d), 1e-4);
   vec2 dir = length(d) > 1e-5 ? normalize(d) : vec2(1.0, 0.0);

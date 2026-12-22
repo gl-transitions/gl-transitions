@@ -10,6 +10,8 @@ uniform float prismRadius; // = 0.14
 uniform float prismShift; // = 0.042
 // @color Color of the viewfinder focusing marks and reticle
 uniform vec4 hudColor; // = vec4(0.95, 0.97, 0.92, 1.0)
+// @param Point the split-prism circle is centered on: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 vec4 softSample(vec2 uv, float radius, float cutMix) {
   vec4 acc = mix(getFromColor(uv), getToColor(uv), cutMix);
@@ -29,14 +31,14 @@ vec4 transition(vec2 uv) {
   float misalign = smoothstep(0.0, 0.38, progress) * (1.0 - smoothstep(0.56, 0.74, progress));
   float focusLock = smoothstep(0.68, 0.76, progress) * smoothstep(0.95, 0.82, progress);
 
-  vec2 centered = (uv - 0.5) * vec2(ratio, 1.0);
+  vec2 centered = (uv - center) * vec2(ratio, 1.0);
   float r = length(centered);
   float collarOuter = prismRadius * 1.42;
 
   float inPrism = smoothstep(prismRadius + 0.003, prismRadius - 0.003, r);
   float inCollar = smoothstep(collarOuter + 0.003, collarOuter - 0.003, r) * (1.0 - inPrism);
 
-  float halfSign = uv.y >= 0.5 ? 1.0 : -1.0;
+  float halfSign = uv.y >= center.y ? 1.0 : -1.0;
   vec2 prismOffset = vec2(halfSign * prismShift * misalign * inPrism, 0.0);
   vec2 sampleUV = clamp(uv + prismOffset, 0.0, 1.0);
 
