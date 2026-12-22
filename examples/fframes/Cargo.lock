@@ -928,7 +928,7 @@ dependencies = [
 
 [[package]]
 name = "gl-transitions"
-version = "2.1.4"
+version = "2.1.5"
 
 [[package]]
 name = "gl-transitions-fframes-example"
