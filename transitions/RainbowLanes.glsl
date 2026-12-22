@@ -26,6 +26,8 @@ const float PI = 3.14159265;
 const float FOOT = 0.12;
 // half width of the smoothed edges: about a pixel in a 400 px wide thumbnail
 const float AA = 0.0032;
+// end of the streak where the glaze is already gone, so the last frames do not wait for it
+const float CLEAR = 0.08;
 
 vec4 rainbow(float x) {
   vec4 c = mix(violet, blue, clamp(x * 3.0, 0.0, 1.0));
@@ -34,25 +36,31 @@ vec4 rainbow(float x) {
   return mix(c, red, clamp(x * 3.0 - 2.0, 0.0, 1.0));
 }
 
-vec4 lane(float id, float n, float width, float r, float a, vec4 from, vec4 to) {
+float delay(float id, float n) {
+  return 0.55 * id / n + 0.45 * fract(id * 0.618 + 0.3);
+}
+
+vec4 lane(float id, float n, float width, float r, float a, vec2 span, vec4 from, vec4 to) {
   float mid = (id + 0.5) * width;
   float h = width * 0.5;
   float side = r - mid;
-  float k = 0.55 * id / n + 0.45 * fract(id * 0.618 + 0.3);
   float s = 0.7 * stagger;
-  float t = clamp((progress - s * k) / (1.0 - s), 0.0, 1.0);
-  float e = t * (0.6 + 0.4 * t * (3.0 - 2.0 * t));
+  // the clock runs from the first start to the last finish, so neither end stands still
+  float clock = progress * (1.0 - s + s * (span.y - span.x));
+  float t = clamp((clock - s * (clamp(delay(id, n), span.x, span.y) - span.x)) / (1.0 - s), 0.0, 1.0);
+  // no braking at the end, or the last faint tails would linger
+  float e = t * (0.6 + t * (0.7 - 0.3 * t));
   // every lane starts where it enters the frame, so narrow frames do not wait
-  float enter = max(asin(min(FOOT / (mid + h), 1.0)), acos(min(0.5 * ratio / max(mid - h, 1e-3), 1.0))) - 0.02 - AA / mid;
+  float enter = max(asin(min(FOOT / (mid + h + AA), 1.0)), acos(min(0.5 * ratio / max(mid - h - AA, 1e-3), 1.0))) - 0.02 - AA / mid;
   // on the tight inner lanes the round tip can be longer than a short streak
-  float trail = max(2.0 * streak, 1.1 * h / mid);
-  float head = enter + e * (PI - 2.0 * enter + 0.05 + trail);
+  float trail = max(2.0 * streak * (1.0 - CLEAR), 1.1 * h / mid);
+  float head = enter + e * (PI - 2.0 * enter + trail);
   // distance to the round tip, measured along the lane's own circle
   float along = (a - head) * mid + h;
   float cap = length(vec2(max(along, 0.0), side)) - h + min(along, 0.0);
   float m = 1.0 - smoothstep(-AA, AA, cap);
   float tail = clamp(1.0 + (a - head) / (2.0 * streak), 0.0, 1.0);
-  float paint = smoothstep(0.0, 0.7, tail);
+  float paint = smoothstep(CLEAR, 0.7, tail);
   vec4 fill = rainbow(id / (n - 1.0));
   vec3 col = fill.rgb * (1.06 - 0.24 * side * side / (h * h));
   // the paint thins out into a glaze over the incoming image
@@ -68,6 +76,15 @@ vec4 transition(vec2 uv) {
   float r = length(p);
   // angle from the left horizon, clockwise over the top
   float a = PI - atan(p.y, p.x);
+  // first and last delay, leaving out the inner lanes that are mostly below the frame
+  vec2 span = vec2(1.0, 0.0);
+  for (int i = 0; i < 21; i++) {
+    float j = float(i);
+    if (j < n && (j + 0.5) * width > FOOT) {
+      float k = delay(j, n);
+      span = vec2(min(span.x, k), max(span.y, k));
+    }
+  }
   vec4 from = getFromColor(uv);
   vec4 to = getToColor(uv);
   float x = r / width;
@@ -75,7 +92,7 @@ vec4 transition(vec2 uv) {
   float f = x - id;
   float next = clamp(id + (f < 0.5 ? -1.0 : 1.0), 0.0, n - 1.0);
   float blend = 0.5 - 0.5 * smoothstep(0.0, AA, min(f, 1.0 - f) * width);
-  vec4 c = lane(id, n, width, r, a, from, to);
-  if (blend > 0.0) c = mix(c, lane(next, n, width, r, a, from, to), blend);
+  vec4 c = lane(id, n, width, r, a, span, from, to);
+  if (blend > 0.0) c = mix(c, lane(next, n, width, r, a, span, from, to), blend);
   return c;
 }
