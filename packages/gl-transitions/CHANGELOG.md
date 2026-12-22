@@ -1,5 +1,85 @@
 # gl-transitions
 
+## 3.9.0
+
+### Minor Changes
+
+- commit: 30993a432b9da4f8580a64573d661dc32ab58d36
+
+  New transition: `ArcLeaps` by gre.
+
+- commit: 3c79b98d8ea9529489108ca5a86526e5088b8f1c
+
+  New transition: `Bumpers` by gre.
+
+- commit: 8b63985d23a7724f0c4ec47b504140f54fcefa45
+
+  New transition: `Capsules` by gre.
+
+- commit: 38f53f2f17cbef5f59d4ac97bfba17a7e258e1db
+
+  New transition: `Cloisonne` by gre.
+
+- commit: 31025bbadd68bc5741975c988f6adc49be10dc0b
+
+  New transition: `CropCircles` by gre.
+
+- commit: b417a8256739c92183521a2e3c58e7290960581c
+
+  New transition: `Gels` by gre.
+
+- commit: e065d48da8f5f0b09ea31a28f28626c7f15e4276
+
+  New transition: `Girih` by gre.
+
+- commit: ff934060d6a55457a15e7a7f6ab063796bb2336a
+
+  New transition: `GlassPills` by gre.
+
+- commit: 2f89f5867b5bd8a90ff891221e48fcaf1a2990b5
+
+  New transition: `MarbleRace` by gre.
+
+- commit: 841ba564873af90a7e485ce408d8e995ce09df88
+
+  New transition: `NeonTrails` by gre.
+
+- commit: eae4490c54f0a32673fd4cee11af79f4414dafa8
+
+  New transition: `Neurons` by gre.
+
+- commit: 20b4bc53bd56b4fee67a3639c7cae9cb2a269d90
+
+  New transition: `Orizome` by gre.
+
+- commit: 466db2aa2fa6d98d7ae6661b4c2af60dea745810
+
+  New transition: `RainbowLanes` by gre.
+
+- commit: 034fa7651e6901e2606a26ead7a94930d75a45ae
+
+  New transition: `Reentry` by gre.
+
+- commit: a34ba2c61521585384050ce1897ee7ba98b857d7
+
+  New transition: `RodCoils` by gre.
+
+- commit: c505710809d3ec0559e84e1c48e389f4e55865e3
+
+  New transition: `ScrollWaves` by gre.
+
+- commit: 2e627a2669a2aa84ece98aebe9886e4de30fb47a
+
+  New transition: `ShardPush` by gre.
+
+- commit: c5e2e8869d12f017880c9c0d31101260fb5f4df7
+
+  New transition: `Trellis` by gre.
+
+- commit: 8796a2bb25c0dd89339d5aaf3f1e1d1710f55bc3
+
+  New transition: `WallFlyby` by gre.
+
 ## 3.8.0
 
 ### Minor Changes
