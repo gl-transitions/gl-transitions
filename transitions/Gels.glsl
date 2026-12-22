@@ -6,7 +6,7 @@
 
 // @range(0, 1) Density of the gels
 uniform float density; // = 0.85
-// @range(0.1, 1) Width of the sheets
+// @range(0.1, 1) Width of the sheets, relative to the height of a 16:9 frame (other ratios scale it)
 uniform float width; // = 0.5
 // @color Color of the first sheet (the alpha of a sheet scales its tint and shadow)
 uniform vec4 color1; // = vec4(1.0, 0.25, 0.5, 1.0)
@@ -40,15 +40,18 @@ vec4 transition(vec2 uv) {
     float e = mix(t, t * t * (3.0 - 2.0 * t), 0.6);
     float angle = 2.4 * k + 0.5 + 0.55 * (1.0 - e);
     vec2 n = vec2(cos(angle), sin(angle));
+    float span = abs(n.x) * ratio + abs(n.y);
+    // a sheet covers the same share of its path at every ratio, or they pile up dark in portrait
+    float sheet = width * span / (abs(n.x) * 16.0 / 9.0 + abs(n.y));
     // the margin keeps the edge off the corners at both ends
-    float reach = 0.5 * (abs(n.x) * ratio + abs(n.y)) + 0.02;
+    float reach = 0.5 * span + 0.02;
     float d = dot(p, n) - mix(-reach, reach, e);
     float covered = 1.0 - smoothstep(-SOFT, SOFT, d);
     swap = mix(swap, 1.0 - swap, covered);
     vec4 color = gel(i);
     float strength = color.a * drain * smoothstep(0.0, 0.12, t);
     // the trailing edge takes the color away but does not swap back
-    float band = covered * smoothstep(-SOFT, SOFT, d + width);
+    float band = covered * smoothstep(-SOFT, SOFT, d + sheet);
     tint *= mix(vec3(1.0), color.rgb, band * density * strength);
     shade += (1.0 - covered) * exp(-max(d, 0.0) * 40.0) * strength;
   }
