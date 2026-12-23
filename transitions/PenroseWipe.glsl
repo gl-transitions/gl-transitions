@@ -8,12 +8,14 @@
 uniform float scale; // = 6.0
 // @range(0, 1, 0.05) Strength of the beveled seams between tiles
 uniform float bevel; // = 0.35
+// @param Point the wave of tiles spreads from: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const float TWO_PI = 6.28318530718;
 
 vec4 transition(vec2 uv) {
-  vec2 p = (uv - 0.5) * vec2(ratio, 1.0);
-  float maxR = length(vec2(0.5 * ratio, 0.5));
+  vec2 p = (uv - center) * vec2(ratio, 1.0);
+  float maxR = length(max(center, 1.0 - center) * vec2(ratio, 1.0));
   vec2 qp = p * scale;
 
   // De Bruijn pentagrid: 5 symmetrically spaced line families define an aperiodic rhombic tiling
@@ -52,7 +54,7 @@ vec4 transition(vec2 uv) {
   float tileEnv = 4.0 * tileP * (1.0 - tileP);
   float globalEnv = 4.0 * progress * (1.0 - progress);
 
-  vec2 centerUv = tileCenter / (max(scale, 0.001) * vec2(ratio, 1.0)) + 0.5;
+  vec2 centerUv = tileCenter / (max(scale, 0.001) * vec2(ratio, 1.0)) + center;
   vec2 toUv = clamp(mix(uv, centerUv, (1.0 - tileP) * 0.12 * tileEnv), 0.0, 1.0);
   vec2 fromUv = clamp(mix(uv, centerUv, tileP * 0.12 * tileEnv), 0.0, 1.0);
 

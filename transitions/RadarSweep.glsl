@@ -10,6 +10,8 @@ uniform vec4 phosphorColor; // = vec4(0.12, 0.95, 0.42, 1.0)
 uniform float rings; // = 4.0
 // @range(0.1, 0.8) Decay length of the phosphor afterglow trail
 uniform float trailLength; // = 0.35
+// @param Point the beam turns about: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const float TWO_PI = 6.28318530718;
 
@@ -22,7 +24,7 @@ float hash21(vec2 p) {
 vec4 transition(vec2 uv) {
   float env = smoothstep(0.0, 0.12, progress) * smoothstep(1.0, 0.88, progress);
 
-  vec2 p = (uv - 0.5) * vec2(ratio, 1.0);
+  vec2 p = (uv - center) * vec2(ratio, 1.0);
   float r = length(p);
   vec2 dir = r > 0.0001 ? p : vec2(0.0, 1.0);
   float normAngle = mod(atan(dir.x, dir.y) / TWO_PI + 1.0, 1.0);
@@ -36,7 +38,7 @@ vec4 transition(vec2 uv) {
               * smoothstep(-0.008, 0.004, angleDist);
   float beamArm = exp(-abs(angleDist) * 140.0);
 
-  float maxR = length(vec2(0.5 * ratio, 0.5));
+  float maxR = length(max(center, 1.0 - center) * vec2(ratio, 1.0));
   float ringPhase = fract(r / (maxR / rings));
   float ringLine = smoothstep(0.032, 0.0, min(ringPhase, 1.0 - ringPhase));
   float crossLine = smoothstep(0.0045, 0.0, abs(p.x)) + smoothstep(0.0045, 0.0, abs(p.y));
