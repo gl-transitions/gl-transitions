@@ -7,6 +7,8 @@
 uniform float rings; // = 5.0
 // @range(0, 2) How far the rings turn, in radians
 uniform float turn; // = 0.7
+// @param Point the waves run out from: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const float TAU = 6.28318530718;
 const int TAPS = 8;
@@ -26,10 +28,10 @@ vec4 transition(vec2 uv) {
   vec4 sum = vec4(0.0);
   for (int i = 0; i < TAPS; i++) {
     vec2 o = fract(vec2(0.754878, 0.569840) * (float(i) + 0.5)) - 0.5;
-    vec2 x = (uv - 0.5) * asp + o * env / 450.0;
+    vec2 x = (uv - center) * asp + o * env / 450.0;
     float ph = TAU * (rings * length(x) - 2.5 * progress);
     float a = turn * env * sin(ph), c = cos(a), s = sin(a);
-    vec2 q = fold(vec2(c * x.x - s * x.y, s * x.x + c * x.y) / asp + 0.5);
+    vec2 q = fold(vec2(c * x.x - s * x.y, s * x.x + c * x.y) / asp + center);
     sum += mix(premultiply(getFromColor(q)), premultiply(getToColor(q)), smoothstep(-0.06, 0.06, level + cos(ph)));
   }
   return vec4(sum.rgb / max(sum.a, 1e-5), sum.a / float(TAPS));
