@@ -11,6 +11,8 @@ uniform int rounds; // = 3
 uniform float twist; // = 0.16
 // @range(0, 1) Strength of the creases' highlights and of the strips' shadows
 uniform float shading; // = 0.6
+// @param Point the hole closes on: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const float PI = 3.141592653589793;
 const float AA = 0.004;
@@ -19,8 +21,8 @@ const float D = 1.8;
 
 vec4 transition(vec2 uv) {
   vec2 aspect = vec2(ratio, 1.0);
-  vec2 q = (uv - 0.5) * aspect;
-  float R = 0.5 * length(aspect);
+  vec2 q = (uv - center) * aspect;
+  float R = length(max(center, 1.0 - center) * aspect);
   float ns = clamp(float(sides), 3.0, 6.0);
   float N = ns * clamp(float(rounds), 2.0, 5.0);
   float L = N - ns;
