@@ -10,7 +10,7 @@ uniform float prismRadius; // = 0.14
 uniform float prismShift; // = 0.042
 // @color Color of the viewfinder focusing marks and reticle
 uniform vec4 hudColor; // = vec4(0.95, 0.97, 0.92, 1.0)
-// @param Point the split-prism circle is centered on: (0, 0) is the bottom left, (1, 1) the top right
+// @param Point the viewfinder is centered on: (0, 0) is the bottom left, (1, 1) the top right
 uniform vec2 center; // = vec2(0.5, 0.5)
 
 vec4 softSample(vec2 uv, float radius, float cutMix) {
@@ -51,14 +51,18 @@ vec4 transition(vec2 uv) {
   float microShimmer = inCollar * misalign * (microDiamond - 0.5) * 0.22;
   vec3 col = base.rgb * (1.0 + microShimmer);
 
-  float vig = 1.0 - 0.26 * dot(uv - 0.5, uv - 0.5) * 2.2 * hudEnv;
+  // as dark at the farthest corner wherever the center is
+  vec2 far = max(center, 1.0 - center);
+  float vig = 1.0 - 0.13 * dot(uv - center, uv - center) / dot(far, far) * 2.2 * hudEnv;
   col *= vig;
 
-  float thirdsX = smoothstep(0.0022, 0.0005, min(abs(uv.x - 0.3333), abs(uv.x - 0.6667)));
-  float thirdsY = smoothstep(0.0022, 0.0005, min(abs(uv.y - 0.3333), abs(uv.y - 0.6667)));
+  // where the point is in the viewfinder's own frame
+  vec2 view = uv - center + 0.5;
+  float thirdsX = smoothstep(0.0022, 0.0005, min(abs(view.x - 0.3333), abs(view.x - 0.6667)));
+  float thirdsY = smoothstep(0.0022, 0.0005, min(abs(view.y - 0.3333), abs(view.y - 0.6667)));
   float gridMask = max(thirdsX, thirdsY) * 0.22;
 
-  vec2 corner = abs(uv - 0.5);
+  vec2 corner = abs(uv - center);
   float bracketBox = step(0.32, max(corner.x, corner.y)) * step(max(corner.x, corner.y), 0.43);
   float bracketArmH = smoothstep(0.0035, 0.001, abs(corner.y - 0.42)) * step(0.34, corner.x) * step(corner.x, 0.42);
   float bracketArmV = smoothstep(0.0035, 0.001, abs(corner.x - 0.42)) * step(0.34, corner.y) * step(corner.y, 0.42);
@@ -71,7 +75,7 @@ vec4 transition(vec2 uv) {
   float hudMask = clamp(max(max(gridMask, cornerBrackets), max(max(innerRing, outerRing), splitLine)), 0.0, 1.0);
   col = mix(col, hudColor.rgb, hudMask * hudEnv * base.a);
 
-  float lockDot = smoothstep(0.014, 0.009, length((uv - vec2(0.86, 0.12)) * vec2(ratio, 1.0)));
+  float lockDot = smoothstep(0.014, 0.009, length((view - vec2(0.86, 0.12)) * vec2(ratio, 1.0)));
   col = mix(col, vec3(0.25, 0.95, 0.45), lockDot * focusLock * base.a);
 
   return vec4(col, base.a);
