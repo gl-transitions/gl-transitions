@@ -3,8 +3,11 @@
 // Description: Zooms into the outgoing image until it blurs into a flat color, then out to the incoming one
 // Tags: zoom, blur
 
+// @param Point the camera zooms into, and back out of: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
+
 vec2 zoom(vec2 uv, float amount) {
-  return 0.5 + ((uv - 0.5) * (1.0 - amount));
+  return center + ((uv - center) * (1.0 - amount));
 }
 
 vec4 transition (vec2 uv) {
