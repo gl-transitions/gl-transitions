@@ -11,6 +11,8 @@ uniform float turn; // = 0.5
 uniform float zoom; // = 1.5
 // @range(0, 1) Extra saturation of the streaks
 uniform float vividness; // = 0.7
+// @param Point the images whirl round and zoom about: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const float TAU = 6.2831853;
 const int TAPS = 32;
@@ -40,7 +42,7 @@ vec3 spectrum(float x) {
 
 vec4 transition(vec2 uv) {
   vec2 asp = vec2(ratio, 1.0);
-  vec2 p = (uv - 0.5) * asp;
+  vec2 p = (uv - center) * asp;
   float jitter = grain(uv * asp * 360.0);
   float lz = 2.0 * log2(max(zoom, 0.1));
   vec3 sum = vec3(0.0);
@@ -54,7 +56,7 @@ vec4 transition(vec2 uv) {
     float a = TAU * turn * (e - late);
     float c = cos(a), s = sin(a);
     vec2 q = vec2(c * p.x - s * p.y, s * p.x + c * p.y) * exp2(-lz * (e - late));
-    q = fold(q / asp + 0.5);
+    q = fold(q / asp + center);
     vec4 tap = late > 0.5 ? getToColor(q) : getFromColor(q);
     vec3 w = spectrum(x) * tap.a;
     sum += tap.rgb * w;

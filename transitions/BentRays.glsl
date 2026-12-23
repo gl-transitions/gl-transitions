@@ -8,6 +8,8 @@
 uniform float rays; // = 12.0
 // @range(-1, 1) Turns made by the star
 uniform float turns; // = 0.25
+// @param Point the rays spread from: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const float TAU = 6.28318530718;
 
@@ -27,7 +29,7 @@ vec4 transition(vec2 uv) {
   vec4 sum = vec4(0.0);
   for (int i = 0; i < 16; i++) {
     vec2 o = (vec2(mod(float(i), 4.0), floor(float(i) / 4.0)) - 1.5) / 1200.0;
-    vec2 p = (uv - 0.5) * asp + o * k;
+    vec2 p = (uv - center) * asp + o * k;
     float lr = log(max(length(p), 1e-3) / 0.4) / 0.7 - 1.1 * progress;
     float odd = mod(floor(lr), 2.0);
     // tangents to nested circles, every other ring leaning back so that the rays join into zigzags
@@ -37,7 +39,7 @@ vec4 transition(vec2 uv) {
     bool late = fract(b) < g * 1.02 - 0.01;
     a = stair(b, m) / count * TAU + spin;
     vec2 q = vec2(cos(a), sin(a)) * (0.4 - 0.12 * progress);
-    q = mix(p, q, k) / asp + 0.5 + soft * o;
+    q = mix(p, q, k) / asp + center + soft * o;
     q = 1.0 - abs(1.0 - mod(q, 2.0));
     vec4 c = late ? getToColor(q) : getFromColor(q);
     sum += vec4(c.rgb * c.a, c.a);

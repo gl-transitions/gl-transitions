@@ -10,6 +10,8 @@ uniform float lean; // = 0.5
 uniform float stars; // = 1.0
 // @range(0, 2) Brightness of the heart
 uniform float glow; // = 1.0
+// @param Heart of the galaxy: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const int TAPS = 14;
 const float TAU = 6.2831853;
@@ -42,7 +44,7 @@ float lap(float r, float t) {
 }
 
 vec4 look(vec2 p, float k) {
-  vec2 q = mirror(turn(p, TAU * k) / vec2(ratio, 1.0) + 0.5);
+  vec2 q = mirror(turn(p, TAU * k) / vec2(ratio, 1.0) + center);
   return mix(pm(getFromColor(q)), pm(getToColor(q)), smoothstep(0.3, 0.6, k));
 }
 
@@ -50,10 +52,10 @@ vec4 transition(vec2 uv) {
   float e = sin(3.14159265 * progress);
   e *= e;
   vec2 asp = vec2(ratio, 1.0);
-  vec2 p = turn((uv - 0.5) * asp, 1.2 - 1.8 * progress);
+  vec2 p = turn((uv - center) * asp, 1.2 - 1.8 * progress);
   p *= vec2(1.0 / (1.0 + lean * e), 1.0 + lean * e);
   p = turn(p, 1.8 * progress - 1.2);
-  float r = length(p), rr = min(2.0 * r / length(asp), 1.0);
+  float r = length(p), rr = min(r / length(max(center, 1.0 - center) * asp), 1.0);
 
   vec4 c = vec4(0.0);
   for (int i = 0; i < TAPS; i++) c += look(p, lap(rr, progress + ((float(i) + 0.5) / float(TAPS) - 0.5) * 0.04 * e));

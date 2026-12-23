@@ -9,11 +9,13 @@ uniform float squares; // = 7.0
 uniform float twist; // = 0.3
 // @range(0, 1) Strength of the shadow that each square casts on the one around it
 uniform float shadow; // = 0.5
+// @param Point the squares open from: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const int MAXN = 11;
 // half side of a square that is born
 const float SEED = 0.07;
-// size of a square, relative to the frame's half diagonal, around which it straightens up, and the softness of that
+// size of a square, relative to the distance to the farthest corner, around which it straightens up, and the softness of that
 const float FULL = 0.5;
 const float SOFT = 0.65;
 
@@ -27,14 +29,14 @@ vec4 premultiplied(vec4 c) {
 
 // spot: where in the image, odd: whether the square shows the outgoing one
 vec4 picture(vec3 spot) {
-  vec2 st = mirrored(spot.xy / vec2(ratio, 1.0) + 0.5);
+  vec2 st = mirrored(spot.xy / vec2(ratio, 1.0) + center);
   return premultiplied(spot.z > 0.5 ? getFromColor(st) : getToColor(st));
 }
 
 vec4 transition(vec2 uv) {
   float n = 2.0 * floor(clamp(squares, 1.0, 11.0) * 0.5) + 1.0;
-  vec2 P = (uv - 0.5) * vec2(ratio, 1.0);
-  float R = 0.5 * length(vec2(ratio, 1.0)) + 0.02;
+  vec2 P = (uv - center) * vec2(ratio, 1.0);
+  float R = length(max(center, 1.0 - center) * vec2(ratio, 1.0)) + 0.02;
   // ratio of a square to the one it is inscribed in, when turned by bend
   float bend = clamp(twist, -0.75, 0.75);
   float gap = log(cos(bend) + abs(sin(bend))) + 0.1;
