@@ -12,6 +12,8 @@ uniform float holeSize; // = 0.085
 uniform float glow; // = 0.8
 // @color Color of the hole
 uniform vec4 hole; // = vec4(0.0, 0.0, 0.0, 1.0)
+// @param Point the black hole opens at: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const int STEPS = 40;
 const float H = 0.17;
@@ -49,11 +51,11 @@ vec4 pm(vec4 c) {
 vec4 material(vec2 d, float r, vec2 asp) {
   float hot = heating();
   vec2 w = turn(d, -2.2 * hot * progress * pow(max(r, 0.06), -1.1));
-  vec2 b = 2.0 * w / asp;
+  vec2 b = w / (max(center, 1.0 - center) * asp);
   b *= b;
   // a soft cap keeps the disk within the picture, which would repeat past its edges
   w /= pow(1.0 + hot * dot(b, b), 0.25);
-  return pm(getFromColor(mirrored(w / asp + 0.5)));
+  return pm(getFromColor(mirrored(w / asp + center)));
 }
 
 float diskCover(float r, float rs, float rOut) {
@@ -89,7 +91,7 @@ vec4 transition(vec2 uv) {
   float ct = cos(lean);
   float st = sin(lean);
   float roll = 0.22 * smoothstep(0.1, 0.5, p) * (1.0 - smoothstep(0.65, 1.0, p));
-  vec2 s = turn((uv - 0.5) * asp, roll);
+  vec2 s = turn((uv - center) * asp, roll);
   // the disk lies in z = 0 and the camera swings down towards its plane
   vec3 ex = vec3(1.0, 0.0, 0.0);
   vec3 ey = vec3(0.0, ct, st);
@@ -137,13 +139,13 @@ vec4 transition(vec2 uv) {
   }
 
   vec3 cd = vec3(dot(dir, ex), dot(dir, ey), -dot(dir, ez));
-  float far = 0.55 * length(asp) / DIST;
+  float far = 1.1 * length(max(center, 1.0 - center) * asp) / DIST;
   float z1 = 1.0 / sqrt(1.0 + far * far);
   float q = max(1.0 - cd.z / z1, 0.0);
-  // levels off past the corners, so that light bent backwards still lands on the picture
+  // levels off past the farthest corner, so that light bent backwards still lands on the picture
   float rho = cd.z > z1 ? length(cd.xy) / cd.z : far + 1.0 / sqrt(1.0 - z1 * z1) * q / (1.0 + 12.0 * q);
   vec2 sk = turn(normalize(cd.xy + 1e-6) * rho * DIST, -roll);
-  vec4 sky = pm(getToColor(mirrored(sk / asp + 0.5)));
+  vec4 sky = pm(getToColor(mirrored(sk / asp + center)));
   float shade = smoothstep(0.1, 0.4, p) * (1.0 - smoothstep(0.6, 0.95, p));
   sky.rgb *= 1.0 - 0.28 * shade;
   // light that winds round the hole is a blur of the whole sky
