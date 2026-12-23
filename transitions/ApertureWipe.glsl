@@ -11,12 +11,14 @@ uniform int blades; // = 6
 uniform float rotation; // = 60.0
 // @range(0, 1) How dark the blades are shaded along their edges
 uniform float shadow; // = 0.5
+// @param Point the aperture opens from: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const float AA = 0.006;
 
 vec4 transition (vec2 uv) {
-  // Square pixels, normalized so the frame's corners are at distance 1
-  vec2 q = (uv - 0.5) * vec2(ratio, 1.0) / (0.5 * length(vec2(ratio, 1.0)));
+  // Square pixels, normalized so the frame's farthest corner is at distance 1
+  vec2 q = (uv - center) * vec2(ratio, 1.0) / length(max(center, 1.0 - center) * vec2(ratio, 1.0));
   float n = clamp(float(blades), 3.0, 12.0);
   float sector = 2.0 * PI / n;
   float turn = radians(rotation) * progress;
