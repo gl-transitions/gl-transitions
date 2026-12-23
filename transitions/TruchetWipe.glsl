@@ -9,6 +9,8 @@ uniform float cells; // = 8.0
 uniform float outline; // = 0.6
 // @range(0, 1) How much the paths are staggered from the middle outward: 0 draws them all at once
 uniform float spread; // = 0.75
+// @param Point the paths spread from: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const float AA = 0.0012;
 const float LINE = 0.003;
@@ -44,7 +46,7 @@ vec4 transition(vec2 uv) {
   // distance to the nearest arc, in tiles: continuous across the tiles' edges, at most 0.5 (at the corners)
   float d = min(abs(length(q) - 0.5), abs(length(q - 1.0) - 0.5));
 
-  float T = clamp(length(p) / (0.5 * length(vec2(ratio, 1.0))) + 0.4 * (vnoise(p * 3.0 + 4.0) - 0.5), 0.0, 1.0);
+  float T = clamp(length((uv - center) * vec2(ratio, 1.0)) / length(max(center, 1.0 - center) * vec2(ratio, 1.0)) + 0.4 * (vnoise(p * 3.0 + 4.0) - 0.5), 0.0, 1.0);
   float lag = 0.8 * clamp(spread, 0.0, 1.0);
   // every point is fully covered at progress 0.95
   float s = clamp((progress - lag * T) / (0.95 - lag), 0.0, 1.0);

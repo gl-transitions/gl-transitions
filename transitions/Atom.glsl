@@ -11,6 +11,8 @@ uniform float flatness; // = 0.34
 uniform vec4 rim; // = vec4(1.0, 1.0, 1.0, 1.0)
 // @color Color of the electrons
 uniform vec4 electron; // = vec4(0.85, 0.95, 1.0, 1.0)
+// @param Point the nucleus appears at: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const float PI = 3.141592653589793;
 const float TAU = 6.283185307179586;
@@ -22,12 +24,12 @@ float atomSmin(float a, float b, float r) {
 
 vec4 transition(vec2 uv) {
   float t = progress;
-  vec2 p = (uv - 0.5) * vec2(ratio, 1.0);
+  vec2 p = (uv - center) * vec2(ratio, 1.0);
   float k = clamp(flatness, 0.1, 1.0);
   float g = pow(clamp((t - 0.15) / 0.85, 0.0, 1.0), 1.4);
   float fit = mix(0.4, 1.0, clamp(ratio, 0.0, 1.0));
-  float far = 0.5 * length(vec2(ratio, 1.0));
-  // the orbits grow to the frame's half diagonal
+  float far = length(max(center, 1.0 - center) * vec2(ratio, 1.0));
+  // the orbits grow to the frame's farthest corner
   float size = mix(0.28 * fit, far, g);
   float lane = 0.42 * size * k;
   float run = TAU * max(laps, 1.05) * (1.0 - (1.0 - t) * (1.0 - t));

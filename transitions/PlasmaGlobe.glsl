@@ -13,6 +13,8 @@ uniform float writhe; // = 0.5
 uniform vec4 plasmaColor; // = vec4(1.0, 0.42, 0.9, 1.0)
 // @color Color of the fringe where the incoming picture spreads (its alpha is its strength)
 uniform vec4 glowColor; // = vec4(0.45, 0.35, 1.0, 1.0)
+// @param Point the filaments shoot out from: (0, 0) is the bottom left, (1, 1) the top right
+uniform vec2 center; // = vec2(0.5, 0.5)
 
 const float PI = 3.14159265;
 const int MAXF = 12;
@@ -32,8 +34,10 @@ float pgNoise(vec2 p) {
 }
 
 vec4 transition(vec2 uv) {
-  vec2 q = (uv - 0.5) * vec2(ratio, 1.0);
+  vec2 q = (uv - center) * vec2(ratio, 1.0);
   float r = length(q);
+  // off-center the filaments have farther to go
+  float far = length(max(center, 1.0 - center) * vec2(ratio, 1.0)) / length(vec2(0.5 * ratio, 0.5));
   // atan(0, 0) is undefined on some drivers
   float ang = atan(q.y, q.x + 1e-6);
   float t = progress * 6.0;
@@ -65,7 +69,7 @@ vec4 transition(vec2 uv) {
     reveal = max(reveal, 1.0 - smoothstep(w - s, w + s, d + fuzz));
 
     float shot = smoothstep(start, start + 0.1, progress);
-    float reach = 1.0 - smoothstep(1.6 * shot, 1.6 * shot + 0.08, r);
+    float reach = 1.0 - smoothstep(1.6 * far * shot, 1.6 * far * shot + 0.08, r);
     float wd = 0.003 + 0.012 * r;
     core = max(core, shot * reach * exp(-d * d / (wd * wd)));
     halo += shot * reach * exp(-d / (0.03 + 0.06 * r));
